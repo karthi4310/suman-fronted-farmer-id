@@ -3,14 +3,12 @@ import { useAuth } from '../contexts/AuthContext';
 import { farmersAPI, employeesAPI, superAdminAPI, adminAPI } from '../api/apiService';
 import DataTable from '../components/DataTable';
 
-// import RegistrationApprovalModal from '../components/RegistrationApprovalModal';
 import RegistrationDetailModal from '../components/RegistrationDetailModal';
 import RegistrationDetailsInline from '../components/RegistrationDetailsInline';
 import ViewFarmerRegistrationDetails from '../components/ViewFarmerRegistrationDetails';
 import ViewFarmer from '../components/ViewFarmer';
 import AssignmentModal from '../components/AssignmentModal';
 import AssignmentInline from '../components/AssignmentInline';
-import FarmerForm from '../components/FarmerForm';
 import FarmerRegistrationForm from '../components/FarmerRegistrationForm';
 import ViewEditEmployeeDetails from '../components/ViewEditEmployeeDetails';
 import ViewEmployeeDetails from '../components/ViewEmployeeDetails';
@@ -20,6 +18,7 @@ import KYCDocumentUpload from '../components/KYCDocumentUpload';
 import DeleteModal from '../components/DeleteModal';
 import UserProfileDropdown from '../components/UserProfileDropdown';
 import BulkOperations from '../components/BulkOperations';
+import FarmerIdCard from '../components/FarmerIdCard';
 import '../styles/Dashboard.css';
 
 const SuperAdminDashboard = () => {
@@ -81,15 +80,12 @@ const SuperAdminDashboard = () => {
   
   // Modal states
 
-  const [showFarmerDetails, setShowFarmerDetails] = useState(false);
-  const [selectedFarmer, setSelectedFarmer] = useState(null);
   const [viewingFarmer, setViewingFarmer] = useState(null);
   const [showAssignmentModal, setShowAssignmentModal] = useState(false);
   const [showAssignmentInline, setShowAssignmentInline] = useState(false);
   const [showFarmerForm, setShowFarmerForm] = useState(false);
   const [showEmployeeDetails, setShowEmployeeDetails] = useState(false); // edit modal
   const [selectedEmployee, setSelectedEmployee] = useState(null);
-  const [showEmployeeView, setShowEmployeeView] = useState(false); // read-only view
   const [viewingEmployee, setViewingEmployee] = useState(null);
   const [showEmployeeRegistration, setShowEmployeeRegistration] = useState(false);
   const [showKYCModal, setShowKYCModal] = useState(false);
@@ -126,6 +122,8 @@ const SuperAdminDashboard = () => {
 
 
   const [viewingRegistration, setViewingRegistration] = useState(null);
+  const [showIdCard, setShowIdCard] = useState(false);
+  const [selectedFarmerForIdCard, setSelectedFarmerForIdCard] = useState(null);
 
   useEffect(() => {
     fetchData();
@@ -1564,18 +1562,26 @@ const SuperAdminDashboard = () => {
                           },
                           { key: 'assignedEmployee', label: 'Assigned Employee' }
                         ]}
-                        customActions={[
-                          {
-                            label: 'View',
-                            className: 'info',
-                            onClick: handleViewFarmer
-                          },
-                          {
-                            label: 'Delete',
-                            className: 'danger',
-                            onClick: (farmer) => handleDelete(farmer, 'farmer')
-                          }
-                        ]}
+                                                 customActions={[
+                           {
+                             label: 'View',
+                             className: 'info',
+                             onClick: handleViewFarmer
+                           },
+                           {
+                             label: 'ID Card',
+                             className: 'success',
+                             onClick: (farmer) => {
+                               setSelectedFarmerForIdCard(farmer);
+                               setShowIdCard(true);
+                             }
+                           },
+                           {
+                             label: 'Delete',
+                             className: 'danger',
+                             onClick: (farmer) => handleDelete(farmer, 'farmer')
+                           }
+                         ]}
                       />
                     </div>
                   ) : (
@@ -1969,16 +1975,29 @@ const SuperAdminDashboard = () => {
         />
       )}
 
-      {showDeleteModal && (
-        <DeleteModal
-          onClose={() => setShowDeleteModal(false)}
-          onConfirm={confirmDelete}
-          title={`Delete ${itemToDelete?.type}`}
-          message={`Are you sure you want to delete this ${itemToDelete?.type}?`}
-        />
-      )}
-    </div>
-  );
-};
+             {showDeleteModal && (
+         <DeleteModal
+           onClose={() => setShowDeleteModal(false)}
+           onConfirm={confirmDelete}
+           title={`Delete ${itemToDelete?.type}`}
+           message={`Are you sure you want to delete this ${itemToDelete?.type}?`}
+         />
+       )}
+
+       {/* Farmer ID Card Modal */}
+       {showIdCard && selectedFarmerForIdCard && (
+         <FarmerIdCard
+           farmerId={selectedFarmerForIdCard.id}
+           farmerData={selectedFarmerForIdCard}
+           isAdmin={true}
+           onClose={() => {
+             setShowIdCard(false);
+             setSelectedFarmerForIdCard(null);
+           }}
+         />
+       )}
+     </div>
+   );
+ };
 
 export default SuperAdminDashboard; 

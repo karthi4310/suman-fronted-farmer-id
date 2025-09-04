@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../contexts/AuthContext';
 import UserProfileDropdown from '../components/UserProfileDropdown';
+import FarmerIdCard from '../components/FarmerIdCard';
 import { apiService } from '../api/apiService';
 import '../styles/Dashboard.css';
 
@@ -12,6 +13,7 @@ const FarmerDashboard = () => {
   const [error, setError] = useState('');
   const [farmerData, setFarmerData] = useState(null);
   const [activeSection, setActiveSection] = useState('overview');
+  const [showIdCard, setShowIdCard] = useState(false);
 
   useEffect(() => {
     // Check if user needs to change password
@@ -373,6 +375,14 @@ const FarmerDashboard = () => {
                 <p className="section-description">
                   View and manage your personal information and details.
                 </p>
+                <div className="profile-actions">
+                  <button 
+                    className="action-btn primary-btn"
+                    onClick={() => setShowIdCard(true)}
+                  >
+                    🆔 View ID Card
+                  </button>
+                </div>
               </div>
               <div className="profile-grid">
                 <div className="profile-card">
@@ -731,6 +741,16 @@ const FarmerDashboard = () => {
           )}
         </div>
       </div>
+
+      {/* Farmer ID Card Modal */}
+      {showIdCard && (
+        <FarmerIdCard
+          farmerId={farmerData?.id || user?.id}
+          farmerData={farmerData}
+          isAdmin={false}
+          onClose={() => setShowIdCard(false)}
+        />
+      )}
     </div>
   );
 };

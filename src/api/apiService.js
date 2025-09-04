@@ -1130,6 +1130,82 @@ export const apiService = {
     const response = await api.post('/bulk/assign/farmers-by-location', null, { params });
     return response.data;
   },
+
+  // Farmer ID Card Management
+  generateFarmerIdCard: async (farmerId, generatedBy) => {
+    const response = await api.post(`/farmer-id-cards/generate/${farmerId}?generatedBy=${generatedBy}`);
+    return response.data;
+  },
+
+  getFarmerIdCard: async (farmerId) => {
+    const response = await api.get(`/farmer-id-cards/farmer/${farmerId}`);
+    return response.data;
+  },
+
+  getFarmerIdCardByCode: async (farmerIdCode) => {
+    const response = await api.get(`/farmer-id-cards/code/${farmerIdCode}`);
+    return response.data;
+  },
+
+  getAllFarmerIdCards: async () => {
+    const response = await api.get('/farmer-id-cards/all');
+    return response.data;
+  },
+
+  getFarmerIdCardsByStatus: async (status) => {
+    const response = await api.get(`/farmer-id-cards/status/${status}`);
+    return response.data;
+  },
+
+  getFarmerIdCardsByLocation: async (state, district, village) => {
+    const params = {};
+    if (state) params.state = state;
+    if (district) params.district = district;
+    if (village) params.village = village;
+    const response = await api.get('/farmer-id-cards/location', { params });
+    return response.data;
+  },
+
+  getFarmerIdCardsByEmployee: async (employeeEmail) => {
+    const response = await api.get(`/farmer-id-cards/employee/${employeeEmail}`);
+    return response.data;
+  },
+
+  downloadFarmerIdCardPdf: async (farmerId) => {
+    const response = await api.get(`/farmer-id-cards/download/pdf/${farmerId}`, {
+      responseType: 'blob',
+    });
+    return response.data;
+  },
+
+  downloadFarmerIdCardPng: async (farmerId) => {
+    const response = await api.get(`/farmer-id-cards/download/png/${farmerId}`, {
+      responseType: 'blob',
+    });
+    return response.data;
+  },
+
+  updateFarmerIdCardStatus: async (farmerId, status, remarks) => {
+    const params = { status };
+    if (remarks) params.remarks = remarks;
+    const response = await api.put(`/farmer-id-cards/status/${farmerId}`, null, { params });
+    return response.data;
+  },
+
+  regenerateFarmerIdCard: async (farmerId, generatedBy) => {
+    const response = await api.post(`/farmer-id-cards/regenerate/${farmerId}?generatedBy=${generatedBy}`);
+    return response.data;
+  },
+
+  deleteFarmerIdCard: async (farmerId) => {
+    const response = await api.delete(`/farmer-id-cards/${farmerId}`);
+    return response.data;
+  },
+
+  searchFarmerIdCards: async (searchTerm) => {
+    const response = await api.get(`/farmer-id-cards/search?searchTerm=${searchTerm}`);
+    return response.data;
+  },
 };
 
 export default api; 

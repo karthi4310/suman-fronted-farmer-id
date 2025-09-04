@@ -20,6 +20,7 @@ import RegistrationApprovalModal from '../components/RegistrationApprovalModal';
 import RegistrationDetailModal from '../components/RegistrationDetailModal';
 import RegistrationDetailsInline from '../components/RegistrationDetailsInline';
 import BulkOperations from '../components/BulkOperations';
+import FarmerIdCard from '../components/FarmerIdCard';
 
 const AdminDashboard = () => {
   const { user, logout } = useAuth();
@@ -65,6 +66,8 @@ const AdminDashboard = () => {
     employeeFilter: ''
   });
   const [showUserDropdown, setShowUserDropdown] = useState(false);
+  const [showIdCard, setShowIdCard] = useState(false);
+  const [selectedFarmerForIdCard, setSelectedFarmerForIdCard] = useState(null);
   
   // Add time filter state
   const [timeFilter, setTimeFilter] = useState('all'); // 'all', 'today', 'month', 'year'
@@ -1135,6 +1138,14 @@ const AdminDashboard = () => {
                   label: 'KYC',
                   className: 'action-btn-small warning',
             onClick: handleKYCDocumentUpload
+          },
+          {
+            label: 'ID Card',
+            className: 'action-btn-small success',
+            onClick: (farmer) => {
+              setSelectedFarmerForIdCard(farmer);
+              setShowIdCard(true);
+            }
           }
         ]}
       />
@@ -2077,6 +2088,19 @@ const AdminDashboard = () => {
           onUpdate={handleRegistrationUpdate}
           onApprove={handleApproveRegistration}
           onReject={handleRejectRegistration}
+                   />
+                 )}
+
+      {/* Farmer ID Card Modal */}
+      {showIdCard && selectedFarmerForIdCard && (
+        <FarmerIdCard
+          farmerId={selectedFarmerForIdCard.id}
+          farmerData={selectedFarmerForIdCard}
+          isAdmin={true}
+          onClose={() => {
+            setShowIdCard(false);
+            setSelectedFarmerForIdCard(null);
+          }}
                    />
                  )}
                </div>
